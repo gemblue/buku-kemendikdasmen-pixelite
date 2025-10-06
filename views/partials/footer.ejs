@@ -1,0 +1,14 @@
+<footer class="site-footer">
+    <div>© <%= new Date().getFullYear() %> Buku Pixel - Demo</div>
+  </footer>
+  <script>
+    // small JS for CTA
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.dataset && e.target.dataset.cta === 'baca'){
+        const url = e.target.dataset.url;
+        window.open(url, '_blank');
+      }
+    });
+  </script>
+</body>
+</html>

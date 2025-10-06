@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: 'Beranda - Buku Pixel' }) %>
+<main class="container">
+  <marquee behavior="scroll" direction="left" scrollamount="5" bgcolor="#FF00FF" style="color: yellow; font-weight: bold; padding: 10px; border: 3px dashed #00FF00;">
+    ★★★ SELAMAT DATANG DI WEBSITE BUKU PIXEL - KOLEKSI BUKU TERBAIK TAHUN 90AN ★★★ KLIK DISINI UNTUK PROMO SPESIAL ★★★
+  </marquee>
+  <h1 class="page-title">Buku Terpopuler</h1>
+  <% if (!books || books.length === 0) { %>
+    <p class="empty-state">Gagal memuat buku dari API. Silakan coba lagi nanti.</p>
+  <% } else { %>
+    <div class="grid">
+      <% books.forEach(function(b){ %>
+        <div class="card">
+          <a href="/book/<%= b.slug || b.id %>" class="card-link">
+            <img src="<%= b.image || b.cover || '/images/covers/cover1.png' %>" alt="cover">
+            <h3><%= b.title || b.judul || 'Tanpa Judul' %></h3>
+            <p class="author"><%= b.writer || b.author || b.penulis || 'Unknown' %></p>
+          </a>
+          <div class="card-actions">
+            <button class="btn cta" data-cta="baca" data-url="<%= b.attachment || b.file || '#' %>">Baca</button>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,410 @@
+/* Modern Nintendo Pixel Style with Tailwind integration */
+body {
+  margin: 0;
+  padding: 0;
+  background: #2e51a2; /* Nintendo blue */
+  font-family: 'Press Start 2P', cursive;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.5;
+  background-image: 
+    linear-gradient(rgba(46, 81, 162, 0.9), rgba(46, 81, 162, 0.9)),
+    url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%233a6bc5' fill-opacity='0.4' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* main container centered with pixel border */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #1a1a2e;
+  border: 4px solid #e60012; /* Nintendo red */
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(230, 0, 18, 0.3), 
+              inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+header.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 4px solid #e60012;
+  background: #1a1a2e;
+  padding: 15px;
+  margin-bottom: 25px;
+}
+
+.brand { 
+  font-size: 28px; 
+  font-weight: bold; 
+  color: #ffffff; 
+  text-shadow: 
+    2px 2px 0 #e60012,
+    4px 4px 0 #000000; 
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 2px;
+}
+
+.pixel { 
+  color: #ffffff; 
+  background: #e60012; /* Nintendo red */
+  padding: 5px 10px; 
+  border: 3px solid #ffffff;
+  position: relative;
+  display: inline-block;
+  /* Menghilangkan efek miring */
+  transform: rotate(0deg);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+nav.menu {
+  margin-top: 15px;
+  padding: 10px;
+  background: #16213e;
+  border: 2px solid #ffd700; /* Gold */
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+}
+nav.menu a { 
+  color: #ffd700; 
+  text-decoration: none; 
+  margin: 0 15px; 
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+nav.menu a:hover { 
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+nav.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffd700;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+nav.menu a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Content boxes with pixel art style */
+.grid { 
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #16213e;
+  border: 3px solid #e60012; /* Nintendo red */
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #e60012, #ffd700, #00ff00, #00aaff);
+  z-index: -1;
+  animation: borderAnimation 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover::before {
+  opacity: 1;
+}
+@keyframes borderAnimation {
+  0% { background-position: 0 0; }
+  100% { background-position: 300% 0; }
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+.card img { 
+  display: block; 
+  width: 100%;
+  height: 280px; /* Mengubah tinggi gambar menjadi lebih portrait */
+  object-fit: cover;
+  border-bottom: 3px solid #e60012;
+  image-rendering: pixelated;
+}
+.card h3 { 
+  margin: 12px 10px 5px; 
+  font-size: 12px; 
+  color: #ffd700; /* Gold */
+  line-height: 1.4;
+}
+.card .author { 
+  font-size: 9px; 
+  color: #00aaff; 
+  margin: 0 10px 10px;
+}
+
+.card .card-actions { 
+  margin: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Form search styling */
+.search-form {
+  display: flex;
+  align-items: center;
+}
+
+.search-form input {
+  height: 36px;
+  padding: 0 10px;
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  color: #000000; /* Mengubah warna teks input menjadi hitam */
+  font-size: 12px;
+}
+
+.search-form input::placeholder {
+  color: #000000; /* Mengubah warna placeholder menjadi hitam */
+  opacity: 0.7;
+}
+
+/* Buttons: Nintendo style */
+.btn, .search-form button {
+  display: inline-block;
+  padding: 0 15px;
+  height: 36px; /* Menyamakan tinggi dengan input */
+  line-height: 36px; /* Untuk perataan vertikal teks */
+  background: #e60012; /* Nintendo red */
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border-radius: 4px;
+}
+.btn::before, .search-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+.btn:hover::before, .search-form button:hover::before {
+  left: 100%;
+}
+.btn:hover, .search-form button:hover {
+  background: #ffd700; /* Gold */
+  color: #000000;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+.btn:active, .search-form button:active { 
+  transform: scale(0.95);
+}
+
+/* Detail layout with responsive design */
+.detail { 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 30px 0;
+}
+.detail-left { 
+  flex: 0 0 300px;
+}
+.detail-right { 
+  flex: 1 1 300px;
+}
+.detail-left img { 
+  width: 100%; 
+  height: auto;
+  border: 4px solid #e60012;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  image-rendering: pixelated;
+}
+
+/* Typography improvements for detail page */
+.detail-right h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  color: #ffd700;
+  margin: 0 0 20px 0;
+  line-height: 1.4;
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 1px;
+}
+
+.detail-right .author {
+  font-size: 16px;
+  font-weight: bold;
+  color: #e60012;
+  margin: 0 0 15px 0;
+  padding-bottom: 15px;
+  border-bottom: 2px dashed rgba(255,255,255,0.2);
+}
+
+.detail-right .desc {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  color: #ffffff;
+  background: rgba(0,0,0,0.3);
+  padding: 15px;
+  border-left: 3px solid #00aaff;
+}
+
+.detail-right .meta {
+  font-size: 12px;
+  color: #ffd700;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+footer.site-footer {
+  clear: both;
+  margin-top: 40px;
+  padding: 15px;
+  background: #16213e;
+  border-top: 3px solid #ffd700;
+  text-align: center;
+  font-size: 10px;
+  color: #ffffff;
+  position: relative;
+}
+footer.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 15px;
+  background: #e60012;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+}
+
+/* Nintendo style banner */
+.banner {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #e60012;
+  color: #ffffff;
+  text-align: center;
+  border: 3px solid #ffffff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0) 40%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+@keyframes shine {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+
+/* Page title with Nintendo style */
+.page-title {
+  color: #ffd700;
+  text-align: center;
+  font-family: 'Press Start 2P', cursive;
+  text-shadow: 3px 3px 0 #e60012, 5px 5px 0 #000000;
+  letter-spacing: 2px;
+  margin: 25px 0;
+  padding-bottom: 15px;
+  font-size: 18px;
+  position: relative;
+}
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, #e60012, #ffd700, #00aaff, #e60012);
+  background-size: 200% 100%;
+  animation: gradientMove 3s linear infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Custom pixel art decorations */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  background: #ffd700;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* Remove marquee from previous style */
+marquee {
+  display: none;
+}
+* { border-radius: 0 !important; }
+
+/* reset some modern niceties */
+.card, .container, header, footer { box-shadow: none !important; }
+
+/* ensure links are obvious */
+a { color: #0000cc; }
+a:visited { color: #800080; }
+
+/* simple responsive fallback: stack cards on narrow screens */
+@media (max-width: 800px) {
+  .container { width: 100%; margin: 0; padding:8px; }
+  .card { float:none; width: auto; }
+  .detail-right { margin-left: 0; }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title || 'SIBI' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="pixel">SIBI</span></div>
+    <form action="/search" class="search-form">
+      <input name="q" placeholder="Cari buku..." value="<%= (typeof q !== 'undefined') ? q : '' %>">
+      <button>Search</button>
+    </form>
+  </header>

@@ -1,0 +1,23 @@
+<%- include('partials/head', { title: 'Cari - Buku Pixel', q: q }) %>
+<main class="container">
+  <h1 class="page-title">Hasil pencarian untuk "<%= q %>"</h1>
+  <% if (!books || books.length === 0) { %>
+    <p>Tidak ada hasil. Coba kata lain.</p>
+  <% } else { %>
+    <div class="grid">
+      <% books.forEach(function(b){ %>
+        <div class="card">
+          <a href="/book/<%= b.id %>" class="card-link">
+            <img src="<%= b.sampul || '/images/covers/cover1.png' %>" alt="cover">
+            <h3><%= b.judul || b.title %></h3>
+            <p class="author"><%= b.penulis || b.author || 'Unknown' %></p>
+          </a>
+          <div class="card-actions">
+            <button class="btn cta" data-cta="baca" data-url="<%= b.pdf_url || '#' %>">Baca</button>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

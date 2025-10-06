@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: (book.judul || book.title) }) %>
+<main class="container detail">
+  <div class="detail-left">
+    <img src="<%= book.sampul || '/images/covers/cover1.png' %>" alt="cover">
+  </div>
+  <div class="detail-right">
+    <h1><%= book.judul || book.title %></h1>
+    <p class="author"><%= book.penulis || book.author || '' %></p>
+    <p class="desc"><%= book.deskripsi || book.description || '' %></p>
+    <div class="meta">Halaman: <%= book.pages || book.pages_count || '-' %></div>
+    <div class="actions">
+      <a class="btn primary" href="#" data-cta="baca" data-url="<%= book.pdf_url || '#' %>">Baca Sekarang</a>
+      <a class="btn" href="/">Kembali</a>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>
