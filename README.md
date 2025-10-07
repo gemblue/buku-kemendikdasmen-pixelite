@@ -1,26 +1,39 @@
 ![Tampilan Project](https://image.web.id/images/Screenshot-2025-10-07-at-11.59.27.png)
 
-> Screenshot aplikasi Express Buku dengan style 90-an
+> Screenshot aplikasi Express Buku dengan style colorful pixel Nintendo palette
 
 # Buku Pixel — Express + EJS demo
 
-Simple project that lists books using the official SIBI API (https://api.buku.kemdikbud.go.id). If the API is not publicly reachable from your environment the app falls back to local sample data in the `data/` folder.
-
-Features
-- Landing page (popular books)
-- Search page (query param `q`)
-- Detail page with CTA "Baca"
-
-Stack: Express, EJS, vanilla JS, CSS
-
-Run
+## Cara Clone & Menjalankan
 
 ```bash
-cd /private/var/www/express-simple
-npm install
-npm start
+# Clone repository
+ git clone https://github.com/gemblue/buku-kemendikdasmen-pixelite.git
+ cd buku-kemendikdasmen-pixelite/express-simple
+
+# Install dependencies
+ npm install
+
+# Jalankan aplikasi
+ npm start
 ```
 
-Notes
-- No database used — data is fetched from the official API or from `data/sample-*.json` as fallback.
-- Styling uses a colorful "pixel/Nintendo" inspired palette.
+Aplikasi akan berjalan di http://localhost:3000
+
+## Fitur
+- Landing page: daftar buku populer
+- Search page: /search?q=kata
+- Detail page: /book/:id
+- CTA "Baca" membuka url PDF dari API
+
+## Stack
+- Express.js — backend web framework
+- EJS — templating engine
+- node-fetch — untuk konsumsi API
+- Tailwind CSS — via CDN untuk utility-first styling
+- Google Fonts — font 'Press Start 2P' untuk nuansa retro
+- nodemon — hot reload saat development
+- Vanilla JS — logika tombol dan interaksi
+- Custom CSS — efek pixel, border, dan tema 90an
+- Data diambil langsung dari API Kemendikbud
+- Tema: colorful pixel Nintendo palette, retro 90an
