@@ -1,3 +1,7 @@
+![Tampilan Project](https://image.web.id/images/Screenshot-2025-10-07-at-11.59.27.png)
+
+> Screenshot aplikasi Express Buku dengan style 90-an
+
 # Buku Pixel — Express + EJS demo
 
 Simple project that lists books using the official SIBI API (https://api.buku.kemdikbud.go.id). If the API is not publicly reachable from your environment the app falls back to local sample data in the `data/` folder.
